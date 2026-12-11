@@ -69,8 +69,11 @@ export interface GeminiBridge {
 const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 export function resolveBridgeBinary(explicit?: string): string {
+  if (explicit) {
+    if (existsSync(explicit)) return explicit;
+    throw new GeminiAppError(`Explicit bridge binary not found: ${explicit}`, "BRIDGE_NOT_FOUND");
+  }
   const candidates = [
-    explicit,
     process.env.GEMINI_APP_BRIDGE_BIN,
     path.resolve(THIS_DIR, "..", "bin", "gemini-app-bridge"),
     path.resolve(THIS_DIR, "..", "..", "bin", "gemini-app-bridge"),
@@ -197,16 +200,16 @@ export class NativeGeminiBridge implements GeminiBridge {
     return resolveBridgeBinary(this.explicitBinary);
   }
 
-  doctor(): Promise<DoctorResult> {
+  async doctor(): Promise<DoctorResult> {
     return runBridgeCommand<DoctorResult>(this.bin(), ["doctor"], { timeoutMs: 10_000 });
   }
 
-  keepalive(launchIfNeeded = true): Promise<KeepaliveResult> {
+  async keepalive(launchIfNeeded = true): Promise<KeepaliveResult> {
     const args = launchIfNeeded ? ["keepalive", "--launch"] : ["keepalive"];
     return runBridgeCommand<KeepaliveResult>(this.bin(), args, { timeoutMs: 15_000 });
   }
 
-  send(prompt: string, options: { newChat?: boolean; activate?: boolean } = {}): Promise<SendResult> {
+  async send(prompt: string, options: { newChat?: boolean; activate?: boolean } = {}): Promise<SendResult> {
     const args = ["send"];
     if (options.newChat) args.push("--new-chat");
     if (options.activate) args.push("--activate");
@@ -216,7 +219,7 @@ export class NativeGeminiBridge implements GeminiBridge {
     });
   }
 
-  watch(options: { timeoutSec?: number; baselineLen?: number; signal?: AbortSignal } = {}): Promise<WatchResult> {
+  async watch(options: { timeoutSec?: number; baselineLen?: number; signal?: AbortSignal } = {}): Promise<WatchResult> {
     const args = ["watch"];
     const timeoutSec = Math.max(5, Math.floor(options.timeoutSec ?? 180));
     args.push("--timeout", String(timeoutSec));
@@ -229,7 +232,7 @@ export class NativeGeminiBridge implements GeminiBridge {
     });
   }
 
-  stop(): Promise<StopResult> {
+  async stop(): Promise<StopResult> {
     return runBridgeCommand<StopResult>(this.bin(), ["stop"], { timeoutMs: 10_000 });
   }
 }
