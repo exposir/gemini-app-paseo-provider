@@ -8,7 +8,7 @@
       "description": "通过 Paseo 远程驱动官方 Gemini for macOS 客户端，原生保活、无反代风控，并配合 gemini-mac-control 操控本机"
     }
   },
-  "icon": "icon.svg",
+  "icon": "icon.png",
   "requirements": {
     "paseo": ">=0.15.0"
   }

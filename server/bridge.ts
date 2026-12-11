@@ -66,7 +66,16 @@ export interface GeminiBridge {
   stop(): Promise<StopResult>;
 }
 
-const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
+const THIS_DIR = (() => {
+  try {
+    if (typeof import.meta?.url === "string" && import.meta.url) {
+      return path.dirname(fileURLToPath(import.meta.url));
+    }
+  } catch {
+    // Paseo plugin bundle runtime may omit import.meta.url
+  }
+  return process.cwd();
+})();
 
 export function resolveBridgeBinary(explicit?: string): string {
   if (explicit) {
