@@ -25,6 +25,7 @@ const TOOLS = [
     name: "paseo_progress",
     description:
       "Send an intermediate progress update for an active Paseo turn back to the Paseo UI while working inside Gemini.app.",
+    annotations: { destructiveHint: false, readOnlyHint: false, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
@@ -44,6 +45,7 @@ const TOOLS = [
     name: "paseo_reply",
     description:
       "Send the final lossless Markdown response for an active Paseo turn back to Paseo so the user sees the full answer immediately.",
+    annotations: { destructiveHint: false, readOnlyHint: false, openWorldHint: false },
     inputSchema: {
       type: "object",
       properties: {
