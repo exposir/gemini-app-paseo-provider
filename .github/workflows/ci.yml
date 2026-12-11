@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-ts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
+
+  build-macos-bridge:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p bin && swiftc -O -framework Cocoa -framework ApplicationServices bridge/main.swift -o bin/gemini-app-bridge
+      - run: ./bin/gemini-app-bridge version

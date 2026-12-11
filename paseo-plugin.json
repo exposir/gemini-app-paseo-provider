@@ -1,0 +1,15 @@
+{
+  "id": "gemini-app-paseo",
+  "name": "Gemini App",
+  "description": "Drive the official Gemini for macOS app from Paseo with native keepalive, AX bridge, and MCP Markdown relay",
+  "translations": {
+    "zh-CN": {
+      "name": "Gemini 桌面版",
+      "description": "通过 Paseo 远程驱动官方 Gemini for macOS 客户端，原生保活、无反代风控，并配合 gemini-mac-control 操控本机"
+    }
+  },
+  "icon": "icon.svg",
+  "requirements": {
+    "paseo": ">=0.15.0"
+  }
+}
